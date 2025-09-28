@@ -8,7 +8,8 @@ const employeeSchema = new mongoose.Schema({
     number: { type: String, required: true } 
   },
   designation: { type: String, required: true },
-  monthlySalary: { type: Number, required: true }
+  monthlySalary: { type: Number, required: true },
+  deleted_at: { type: Date, default: null } 
 }, { timestamps: true });
 
 module.exports = mongoose.model('Employee', employeeSchema);

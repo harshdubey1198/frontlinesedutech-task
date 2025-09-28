@@ -7,8 +7,18 @@ module.exports = {
   },
 
   getEmployees: async (filters) => {
-    return await Employee.find(filters);
+    const query = { deleted_at: null };
+
+    if (filters.name) {
+      query.name = { $regex: filters.name, $options: "i" }; 
+    }
+    if (filters.designation) {
+      query.designation = { $regex: filters.designation, $options: "i" };
+    }
+
+    return await Employee.find(query);
   },
+
 
   getEmployeeById: async (id) => {
     return await Employee.findById(id);
@@ -18,7 +28,13 @@ module.exports = {
     return await Employee.findByIdAndUpdate(id, data, { new: true });
   },
 
+  // employeeService.js
   deleteEmployee: async (id) => {
-    return await Employee.findByIdAndDelete(id);
+    return await Employee.findByIdAndUpdate(
+      id,
+      { deleted_at: new Date() }, 
+      { new: true }               
+       );
   }
+
 };
